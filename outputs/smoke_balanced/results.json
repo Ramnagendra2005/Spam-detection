@@ -1,0 +1,139 @@
+{
+  "config": {
+    "data": {
+      "dataset_url": "https://archive.ics.uci.edu/ml/machine-learning-databases/00228/smsspamcollection.zip",
+      "dataset_cache_dir": "data",
+      "test_size": 0.2,
+      "validation_size": 0.1,
+      "random_state": 42,
+      "min_token_frequency": 2,
+      "max_vocab_size": 20000,
+      "max_sequence_length": 80,
+      "use_stemming": true,
+      "use_lemmatization": false
+    },
+    "federated": {
+      "num_clients": 10,
+      "rounds": 1,
+      "fraction_fit": 0.5,
+      "fraction_evaluate": 0.5,
+      "local_epochs": 2,
+      "local_batch_size": 32,
+      "learning_rate": 0.001,
+      "non_iid_alpha": 0.3,
+      "min_client_samples": 25,
+      "dp_clip_norm": 0.0,
+      "dp_noise_multiplier": 0.0
+    },
+    "model": {
+      "deep_models": [
+        "lstm"
+      ],
+      "embedding_dim": 128,
+      "hidden_dim": 128,
+      "num_layers": 1,
+      "dropout": 0.25,
+      "transformer_heads": 4,
+      "transformer_ff_dim": 256
+    },
+    "train": {
+      "centralized_epochs": 8,
+      "centralized_batch_size": 64,
+      "centralized_learning_rate": 0.001,
+      "use_class_weights": false,
+      "use_smote_for_classical": false
+    },
+    "output_dir": "outputs\\smoke_balanced",
+    "seed": 42
+  },
+  "classical_centralized": {
+    "logistic_regression": {
+      "accuracy": 0.9743852459016393,
+      "precision": 0.9906542056074766,
+      "recall": 0.8153846153846154,
+      "f1": 0.8945147679324894,
+      "roc_auc": 0.9873158756137479
+    },
+    "naive_bayes": {
+      "accuracy": 0.9702868852459017,
+      "precision": 1.0,
+      "recall": 0.7769230769230769,
+      "f1": 0.8744588744588745,
+      "roc_auc": 0.9769594471722131
+    }
+  },
+  "classical_federated": {
+    "fedavg_logistic_regression": {
+      "final_metrics": {
+        "accuracy": 0.8668032786885246,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "roc_auc": 0.9068830696490271
+      },
+      "round_history": [
+        {
+          "accuracy": 0.8668032786885246,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "roc_auc": 0.9068830696490271,
+          "round": 1.0
+        }
+      ]
+    }
+  },
+  "deep_centralized": {
+    "lstm": {
+      "test_metrics": {
+        "accuracy": 0.13319672131147542,
+        "precision": 0.13319672131147542,
+        "recall": 1.0,
+        "f1": 0.23508137432188064,
+        "roc_auc": 0.4988179669030733
+      },
+      "history": {
+        "train_loss": [
+          0.6937552349908012,
+          0.6931948976857322,
+          0.6936619452067784,
+          0.6931084964956556,
+          0.6934294956071037,
+          0.6931765479700905,
+          0.6932308571679252,
+          0.6932735809258053
+        ],
+        "val_f1": [
+          0.24050632911392406,
+          0.24050632911392406,
+          0.0,
+          0.24050632911392406,
+          0.24050632911392406,
+          0.24050632911392406,
+          0.0,
+          0.24050632911392406
+        ]
+      }
+    }
+  },
+  "deep_federated": {
+    "lstm": {
+      "test_metrics": {
+        "accuracy": 0.8668032786885246,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "roc_auc": 0.5011820330969268,
+        "loss": 0.6843447797000408
+      },
+      "round_history": [
+        {
+          "round": 1,
+          "val_loss": 0.6848865747451782,
+          "val_accuracy": 0.8633093525179856,
+          "val_f1": 0.0
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,95 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Unit test / coverage
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+.pytest_cache/
+
+# Type checkers
+.mypy_cache/
+.pyre/
+
+# IDEs and editors
+.vscode/
+.idea/
+*.iml
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs and databases
+*.log
+*.sqlite3
+*.db
+
+# Jupyter
+.ipynb_checkpoints
+
+# Environment / secrets
+.env
+.env.*
+secrets.json
+*.pem
+*.key
+
+# Data and large files (downloaded datasets, extracted archives)
+data/*.zip
+data/*.tar.gz
+data/*.tar.bz2
+data/*.arff
+data/extracted/
+data/spamassassin/
+data/cache/
+data/external/*.csv
+
+# Outputs and model artifacts
+outputs/inference_artifacts/
+outputs/**/inference_artifacts/
+outputs/*/*.joblib
+outputs/*/*.pth
+outputs/*/*.ckpt
+outputs/*/*.npz
+
+# Model checkpoints and weights
+*.ckpt
+*.pth
+*.pt
+
+# Documentation
+docs/_build/
+
+# Misc
+*.egg
+*.egg-info/
+.ropeproject/
